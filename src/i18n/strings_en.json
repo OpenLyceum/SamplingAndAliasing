@@ -1,27 +1,218 @@
 {
-  "title": "SceneryStack Template",
+  "title": "Sampling and Aliasing",
   "screens": {
-    "sim": "Sim"
+    "wagonWheel": "Wagon Wheel",
+    "lookalikeWaves": "Lookalike Waves",
+    "filterFirst": "Filter First",
+    "moire": "Moiré"
+  },
+  "common": {
+    "check": "Check",
+    "hertzPattern": "{{value}} Hz",
+    "timeAxis": "Time (s)",
+    "frequencyAxis": "Frequency (Hz)",
+    "samplingRate": "Sampling rate"
+  },
+  "wagonWheel": {
+    "realWheel": "Real wheel",
+    "video": "Video",
+    "filmStrip": "Latest frames",
+    "now": "now",
+    "spokes": "Spokes",
+    "wheelRate": "Wheel rate",
+    "revolutionsPattern": "{{value}} rev/s",
+    "cameraRate": "Camera rate",
+    "framesPattern": "{{value}} fps",
+    "markSpoke": "Paint one spoke",
+    "showTurn": "Show turn per frame",
+    "trueTurnPattern": "True turn per frame: {{angle}}°",
+    "smallestTurnPattern": "Smallest turn that fits: {{angle}}°",
+    "spacingPattern": "Looks the same every {{angle}}°",
+    "question": "In the video, the wheel seems to:",
+    "forward": "turn forward",
+    "backward": "turn backward",
+    "stopped": "stand still",
+    "either": "turn either way",
+    "correct": "Yes.",
+    "incorrect": "Not quite.",
+    "explainForwardPattern": "The smallest turn that fits is {{angle}}° forward, so the video shows {{rate}} rev/s forward.",
+    "explainBackwardPattern": "The smallest turn that fits is {{angle}}° backward, so the video shows {{rate}} rev/s backward.",
+    "explainStopped": "Every frame looks the same, so the wheel seems to stand still.",
+    "explainEither": "Each frame advances half a spacing, so forward and backward fit equally well."
+  },
+  "lookalikeWaves": {
+    "firstSampling": "First sampling",
+    "secondSampling": "Second sampling",
+    "samplingTitlePattern": "{{title}}: {{rate}} samples per second",
+    "notSampled": "Choose a second rate, then press Sample Again.",
+    "waveA": "Wave A",
+    "waveB": "Wave B",
+    "samplesOfA": "Samples of A",
+    "samplesOfB": "Samples of B",
+    "showWaveA": "Show wave A",
+    "showWaveB": "Show wave B",
+    "sampleAgain": "Sample Again",
+    "matchPattern": "Wave B passes through {{count}} of {{total}} samples.",
+    "matchAllPattern": "Wave B passes through all {{total}} samples. They are lookalikes!",
+    "sameFrequency": "A and B have the same frequency. Look for a different B.",
+    "separatedPattern": "Separated! At {{rate}} Hz the two waves give different samples.",
+    "stillAlikePattern": "Still lookalikes at {{rate}} Hz. Try another rate.",
+    "notLookalike": "First find a wave B that passes through every sample above.",
+    "record": "Second samplings tried",
+    "noRecord": "None yet",
+    "rowSeparatedPattern": "{{a}} Hz and {{b}} Hz, first {{first}} Hz, then {{second}} Hz: separated",
+    "rowAlikePattern": "{{a}} Hz and {{b}} Hz, first {{first}} Hz, then {{second}} Hz: still alike"
+  },
+  "filterFirst": {
+    "input": "Input: tone + interference",
+    "filterThenSample": "Filter, then sample",
+    "sampleThenFilter": "Sample, then filter",
+    "hidden": "Make a prediction, then press Check.",
+    "errorPattern": "RMS error {{error}}",
+    "wantedTone": "Wanted tone",
+    "tone": "Tone",
+    "interference": "Interference",
+    "signal": "Signal",
+    "lowPass": "Filter gain",
+    "halfRate": "Half the rate",
+    "strength": "Strength",
+    "cutoff": "Filter cutoff",
+    "showOutputs": "Show outputs",
+    "question": "Which order recovers the tone better?",
+    "filterFirstChoice": "filter first",
+    "sampleFirstChoice": "sample first",
+    "sameChoice": "about the same",
+    "correct": "Yes.",
+    "incorrect": "Not quite.",
+    "explainFilterFirstPattern": "Sampling moved the interference from {{from}} Hz to {{to}} Hz, where the filter lets more of it through.",
+    "explainSampleFirstPattern": "Here the errors happen to cancel better when sampling comes first. The interference still moved from {{from}} Hz to {{to}} Hz.",
+    "explainNoAlias": "The sampling rate is more than twice every frequency, so nothing is disguised and the order does not matter.",
+    "explainSamePattern": "The interference appears at {{to}} Hz after sampling, but the two errors are nearly equal."
+  },
+  "moire": {
+    "gridSpacing": "Grid spacing",
+    "millimetersPattern": "{{value}} mm",
+    "gridAngle": "Grid tilt",
+    "degreesPattern": "{{value}}°",
+    "gridShift": "Grid shift",
+    "shiftPattern": "{{value}} spacing",
+    "showGrid": "Show grid",
+    "showBandLines": "Mark bright bands",
+    "estimateHeading": "Measure the bright bands",
+    "estimate": "Band spacing",
+    "rulerLabel": "Rulers in millimeters",
+    "stripesPattern": "Stripes: {{value}} lines/cm",
+    "gridPattern": "Grid: {{value}} lines/cm",
+    "closePattern": "Yes, {{value}} mm apart. That is {{difference}} bands/cm, the difference between the two patterns.",
+    "tooSmall": "The bands are farther apart than that.",
+    "tooLarge": "The bands are closer together than that.",
+    "noBands": "The patterns are identical, so there are no bands to measure.",
+    "tooCoarse": "The bands are too far apart to measure in this window."
   },
   "a11y": {
-    "sim": {
+    "wagonWheel": {
       "screenSummary": {
-        "playArea": "The play area shows the main simulation content.",
-        "controlArea": "The control area has a Reset All button that returns the simulation to its starting state.",
-        "interactionHint": "Explore the simulation by interacting with its controls."
+        "playArea": "A real wheel turns beside a video of it. A strip below shows the latest six frames.",
+        "controlArea": "Controls set the number of spokes, the wheel rate and the camera rate, paint one spoke, show the turn per frame, and check your answer.",
+        "interactionHint": "Play the motion, or step one frame at a time, and compare the two wheels."
       },
-      "currentDetails": "The simulation is in its initial state.",
+      "currentDetailsPattern": "The wheel has {{spokes}} spokes and turns at {{wheel}} revolutions per second. The camera takes {{camera}} frames per second. In the video the wheel seems to {{motion}}.",
       "controls": {
-        "exampleControl": "Example control",
-        "resetAllHelp": "Returns the simulation to its starting state."
+        "spokesHelp": "Set how many evenly spaced spokes the wheel has.",
+        "wheelRateHelp": "Set how fast the real wheel turns.",
+        "cameraRateHelp": "Set how many frames the camera takes each second.",
+        "markSpokeHelp": "Make one spoke different from the others.",
+        "showTurnHelp": "Draw the true turn and the smallest turn that fits since the previous frame.",
+        "questionHelp": "Choose how the wheel in the video seems to move.",
+        "checkHelp": "Compare your answer with the video.",
+        "previousFrame": "Previous Frame",
+        "nextFrame": "Next Frame",
+        "resetAllHelp": "Return this screen to its starting state."
       },
       "responses": {
-        "resetAll": "Simulation reset to its initial state."
+        "framePattern": "Frame {{frame}}. The spokes look {{angle}} degrees from the frame before, {{motion}}.",
+        "motionForward": "forward",
+        "motionBackward": "backward",
+        "motionStopped": "with no change",
+        "motionEither": "forward or backward",
+        "resetAll": "Screen reset."
+      }
+    },
+    "lookalikeWaves": {
+      "screenSummary": {
+        "playArea": "Two graphs show waves A and B over one second. Dots mark samples at the first rate and, when taken, at the second rate.",
+        "controlArea": "Controls set the two frequencies and the two sampling rates, take the second sampling, and show or hide each wave.",
+        "interactionHint": "Change wave B until it passes through every sample of wave A, then find a second rate that tells them apart."
+      },
+      "currentDetailsPattern": "Wave A is {{a}} hertz and wave B is {{b}} hertz. The first rate is {{rate}} samples per second. {{match}} {{second}}",
+      "controls": {
+        "waveAHelp": "Set the frequency of the wave being sampled.",
+        "waveBHelp": "Set the frequency of the wave to compare.",
+        "firstRate": "First sampling rate",
+        "firstRateHelp": "Set how many samples the first sampling takes each second.",
+        "secondRate": "Second sampling rate",
+        "secondRateHelp": "Choose a rate that gives different samples for the two waves.",
+        "sampleAgainHelp": "Sample both waves at the second rate and compare.",
+        "showWaveAHelp": "Show or hide the curve of wave A.",
+        "showWaveBHelp": "Show or hide the curve of wave B.",
+        "resetAllHelp": "Return this screen to its starting state."
+      },
+      "responses": {
+        "resetAll": "Screen reset."
+      }
+    },
+    "filterFirst": {
+      "screenSummary": {
+        "playArea": "Three rows show a signal over one second with its frequencies: the input, the output when filtered then sampled, and the output when sampled then filtered.",
+        "controlArea": "Controls set the tone, the interference and its strength, the sampling rate and the filter cutoff, and check your prediction.",
+        "interactionHint": "Predict which order recovers the tone better, then check. Look for settings where the order does not matter."
+      },
+      "currentDetailsPattern": "The tone is {{tone}} hertz and the interference is {{interference}} hertz with strength {{strength}}. The sampling rate is {{rate}} hertz and the filter cutoff is {{cutoff}} hertz. {{outputs}}",
+      "outputsHidden": "The outputs are hidden.",
+      "outputsPattern": "After sampling, the interference appears at {{folded}} hertz. The error is {{filterFirst}} when filtering first and {{sampleFirst}} when sampling first.",
+      "controls": {
+        "toneHelp": "Set the frequency you want to keep.",
+        "interferenceHelp": "Set the frequency you want to remove.",
+        "strengthHelp": "Set the amplitude of the interference compared with the tone.",
+        "samplingRateHelp": "Set how many samples are taken each second.",
+        "cutoffHelp": "Set the frequency above which the filter weakens a signal.",
+        "showOutputsHelp": "Show or hide the two outputs.",
+        "questionHelp": "Choose your prediction.",
+        "checkHelp": "Reveal both outputs and compare them with your prediction.",
+        "resetAllHelp": "Return this screen to its starting state."
+      },
+      "responses": {
+        "resetAll": "Screen reset."
+      }
+    },
+    "moire": {
+      "screenSummary": {
+        "playArea": "A patch of fine vertical stripes is covered by a grid of parallel bars, with rulers along two edges.",
+        "controlArea": "Controls set the spacing, tilt and shift of the grid, show or hide the grid, mark the bright bands, and check your measurement.",
+        "interactionHint": "Change the grid spacing or tilt and watch the broad bands. Measure the distance between them."
+      },
+      "currentDetailsPattern": "The stripes are 1 millimeter apart. The grid bars are {{spacing}} millimeters apart, tilted {{angle}} degrees. {{bands}}",
+      "gridHidden": "The grid is hidden, so there are no bands.",
+      "bandsPattern": "The bright bands are spaced {{across}} along the horizontal ruler and {{down}} along the vertical ruler.",
+      "bandLengthPattern": "{{value}} millimeters",
+      "beyondWindow": "wider than the window",
+      "noBands": "The two patterns are identical and no bands appear.",
+      "controls": {
+        "gridSpacingHelp": "Set the distance between grid bars.",
+        "gridAngleHelp": "Turn the grid relative to the stripes.",
+        "gridShiftHelp": "Slide the grid by a fraction of its own spacing.",
+        "showGridHelp": "Show or hide the grid over the stripes.",
+        "showBandLinesHelp": "Draw a line along the middle of each bright band.",
+        "estimateHelp": "Enter the distance straight across from one bright band to the next.",
+        "checkHelp": "Compare your measurement with the calculated spacing.",
+        "resetAllHelp": "Return this screen to its starting state."
+      },
+      "responses": {
+        "resetAll": "Screen reset."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Example Toggle"
+    "title": "Simulation"
   }
 }

@@ -1,27 +1,218 @@
 {
-  "title": "Plantilla de Simulación",
+  "title": "Muestreo y aliasing",
   "screens": {
-    "sim": "Simulación"
+    "wagonWheel": "Rueda de carreta",
+    "lookalikeWaves": "Ondas gemelas",
+    "filterFirst": "Filtrar primero",
+    "moire": "Moaré"
+  },
+  "common": {
+    "check": "Comprobar",
+    "hertzPattern": "{{value}} Hz",
+    "timeAxis": "Tiempo (s)",
+    "frequencyAxis": "Frecuencia (Hz)",
+    "samplingRate": "Muestreo"
+  },
+  "wagonWheel": {
+    "realWheel": "Rueda real",
+    "video": "Video",
+    "filmStrip": "Últimos fotogramas",
+    "now": "actual",
+    "spokes": "Radios",
+    "wheelRate": "Rueda",
+    "revolutionsPattern": "{{value}} rev/s",
+    "cameraRate": "Cámara",
+    "framesPattern": "{{value}} fps",
+    "markSpoke": "Pintar un radio",
+    "showTurn": "Giro por fotograma",
+    "trueTurnPattern": "Giro real por fotograma: {{angle}}°",
+    "smallestTurnPattern": "Giro mínimo que encaja: {{angle}}°",
+    "spacingPattern": "Se ve igual cada {{angle}}°",
+    "question": "En el video, la rueda parece:",
+    "forward": "girar hacia delante",
+    "backward": "girar hacia atrás",
+    "stopped": "estar quieta",
+    "either": "girar en cualquier sentido",
+    "correct": "Sí.",
+    "incorrect": "No exactamente.",
+    "explainForwardPattern": "El giro mínimo que encaja es de {{angle}}° hacia delante: el video muestra {{rate}} rev/s hacia delante.",
+    "explainBackwardPattern": "El giro mínimo que encaja es de {{angle}}° hacia atrás: el video muestra {{rate}} rev/s hacia atrás.",
+    "explainStopped": "Todos los fotogramas son iguales: la rueda parece quieta.",
+    "explainEither": "Cada fotograma avanza medio espacio: ambos sentidos encajan igual de bien."
+  },
+  "lookalikeWaves": {
+    "firstSampling": "Primer muestreo",
+    "secondSampling": "Segundo muestreo",
+    "samplingTitlePattern": "{{title}}: {{rate}} muestras por segundo",
+    "notSampled": "Elija un segundo ritmo y pulse Volver a muestrear.",
+    "waveA": "Onda A",
+    "waveB": "Onda B",
+    "samplesOfA": "Muestras de A",
+    "samplesOfB": "Muestras de B",
+    "showWaveA": "Mostrar la onda A",
+    "showWaveB": "Mostrar la onda B",
+    "sampleAgain": "Volver a muestrear",
+    "matchPattern": "La onda B pasa por {{count}} de {{total}} muestras.",
+    "matchAllPattern": "La onda B pasa por las {{total}} muestras. ¡Son gemelas!",
+    "sameFrequency": "A y B tienen la misma frecuencia. Busque otra B.",
+    "separatedPattern": "¡Separadas! A {{rate}} Hz las dos ondas dan muestras distintas.",
+    "stillAlikePattern": "Siguen siendo gemelas a {{rate}} Hz. Pruebe otro ritmo.",
+    "notLookalike": "Primero encuentre una onda B que pase por todas las muestras de arriba.",
+    "record": "Segundos muestreos probados",
+    "noRecord": "Ninguno",
+    "rowSeparatedPattern": "{{a}} Hz y {{b}} Hz, primero {{first}} Hz, luego {{second}} Hz: separadas",
+    "rowAlikePattern": "{{a}} Hz y {{b}} Hz, primero {{first}} Hz, luego {{second}} Hz: aún gemelas"
+  },
+  "filterFirst": {
+    "input": "Entrada: tono + interferencia",
+    "filterThenSample": "Filtrar y luego muestrear",
+    "sampleThenFilter": "Muestrear y luego filtrar",
+    "hidden": "Haga una predicción y pulse Comprobar.",
+    "errorPattern": "Error RMS {{error}}",
+    "wantedTone": "Tono deseado",
+    "tone": "Tono",
+    "interference": "Interferencia",
+    "signal": "Señal",
+    "lowPass": "Ganancia del filtro",
+    "halfRate": "Mitad del ritmo",
+    "strength": "Intensidad",
+    "cutoff": "Corte",
+    "showOutputs": "Mostrar las salidas",
+    "question": "¿Qué orden recupera mejor el tono?",
+    "filterFirstChoice": "filtrar primero",
+    "sampleFirstChoice": "muestrear primero",
+    "sameChoice": "casi igual",
+    "correct": "Sí.",
+    "incorrect": "No exactamente.",
+    "explainFilterFirstPattern": "El muestreo llevó la interferencia de {{from}} Hz a {{to}} Hz, donde el filtro deja pasar más.",
+    "explainSampleFirstPattern": "Aquí los errores se compensan mejor al muestrear primero. La interferencia igual pasó de {{from}} Hz a {{to}} Hz.",
+    "explainNoAlias": "El ritmo supera el doble de cada frecuencia: nada se disfraza y el orden no importa.",
+    "explainSamePattern": "La interferencia aparece en {{to}} Hz tras el muestreo, pero los dos errores son casi iguales."
+  },
+  "moire": {
+    "gridSpacing": "Paso de rejilla",
+    "millimetersPattern": "{{value}} mm",
+    "gridAngle": "Inclinación",
+    "degreesPattern": "{{value}}°",
+    "gridShift": "Desplazamiento",
+    "shiftPattern": "{{value}} paso",
+    "showGrid": "Mostrar la rejilla",
+    "showBandLines": "Marcar las bandas",
+    "estimateHeading": "Mida las bandas claras",
+    "estimate": "Separación",
+    "rulerLabel": "Reglas en milímetros",
+    "stripesPattern": "Rayas: {{value}} líneas/cm",
+    "gridPattern": "Rejilla: {{value}} líneas/cm",
+    "closePattern": "Sí, separadas {{value}} mm. Son {{difference}} bandas/cm, la diferencia entre los dos patrones.",
+    "tooSmall": "Las bandas están más separadas.",
+    "tooLarge": "Las bandas están más juntas.",
+    "noBands": "Los patrones son idénticos: no hay bandas que medir.",
+    "tooCoarse": "Las bandas están demasiado separadas para medirlas en esta ventana."
   },
   "a11y": {
-    "sim": {
+    "wagonWheel": {
       "screenSummary": {
-        "playArea": "El área de juego muestra el contenido principal de la simulación.",
-        "controlArea": "El área de control tiene un botón Restablecer todo que devuelve la simulación a su estado inicial.",
-        "interactionHint": "Explora la simulación interactuando con sus controles."
+        "playArea": "Una rueda real gira junto a su video. Una tira muestra los últimos seis fotogramas.",
+        "controlArea": "Los controles ajustan el número de radios, el ritmo de la rueda y de la cámara, pintan un radio, muestran el giro por fotograma y comprueban su respuesta.",
+        "interactionHint": "Inicie el movimiento, o avance fotograma a fotograma, y compare las dos ruedas."
       },
-      "currentDetails": "La simulación está en su estado inicial.",
+      "currentDetailsPattern": "La rueda tiene {{spokes}} radios y da {{wheel}} vueltas por segundo. La cámara toma {{camera}} fotogramas por segundo. En el video la rueda parece {{motion}}.",
       "controls": {
-        "exampleControl": "Control de ejemplo",
-        "resetAllHelp": "Devuelve la simulación a su estado inicial."
+        "spokesHelp": "Ajustar cuántos radios equidistantes tiene la rueda.",
+        "wheelRateHelp": "Ajustar la rapidez de la rueda real.",
+        "cameraRateHelp": "Ajustar cuántos fotogramas toma la cámara por segundo.",
+        "markSpokeHelp": "Hacer un radio distinto de los demás.",
+        "showTurnHelp": "Dibujar el giro real y el giro mínimo que encaja desde el fotograma anterior.",
+        "questionHelp": "Elegir cómo parece moverse la rueda del video.",
+        "checkHelp": "Comparar su respuesta con el video.",
+        "previousFrame": "Fotograma anterior",
+        "nextFrame": "Fotograma siguiente",
+        "resetAllHelp": "Devolver esta pantalla a su estado inicial."
       },
       "responses": {
-        "resetAll": "La simulación se ha restablecido a su estado inicial."
+        "framePattern": "Fotograma {{frame}}. Los radios se ven a {{angle}} grados del fotograma previo, {{motion}}.",
+        "motionForward": "hacia delante",
+        "motionBackward": "hacia atrás",
+        "motionStopped": "sin cambio",
+        "motionEither": "hacia delante o hacia atrás",
+        "resetAll": "Pantalla restablecida."
+      }
+    },
+    "lookalikeWaves": {
+      "screenSummary": {
+        "playArea": "Dos gráficas muestran las ondas A y B durante un segundo. Los puntos marcan las muestras al primer ritmo y, una vez tomadas, al segundo.",
+        "controlArea": "Los controles ajustan las dos frecuencias y los dos ritmos, toman el segundo muestreo y muestran u ocultan cada onda.",
+        "interactionHint": "Cambie la onda B hasta que pase por todas las muestras de A y busque un segundo ritmo que las distinga."
+      },
+      "currentDetailsPattern": "La onda A es de {{a}} hercios y la onda B de {{b}} hercios. El primer ritmo es de {{rate}} muestras por segundo. {{match}} {{second}}",
+      "controls": {
+        "waveAHelp": "Ajustar la frecuencia de la onda muestreada.",
+        "waveBHelp": "Ajustar la frecuencia de la onda de comparación.",
+        "firstRate": "Primer ritmo de muestreo",
+        "firstRateHelp": "Ajustar cuántas muestras por segundo toma el primer muestreo.",
+        "secondRate": "Segundo ritmo de muestreo",
+        "secondRateHelp": "Elegir un ritmo que dé muestras distintas para las dos ondas.",
+        "sampleAgainHelp": "Muestrear ambas ondas al segundo ritmo y comparar.",
+        "showWaveAHelp": "Mostrar u ocultar la curva de la onda A.",
+        "showWaveBHelp": "Mostrar u ocultar la curva de la onda B.",
+        "resetAllHelp": "Devolver esta pantalla a su estado inicial."
+      },
+      "responses": {
+        "resetAll": "Pantalla restablecida."
+      }
+    },
+    "filterFirst": {
+      "screenSummary": {
+        "playArea": "Tres filas muestran una señal durante un segundo y sus frecuencias: la entrada, la salida filtrada y luego muestreada, y la salida muestreada y luego filtrada.",
+        "controlArea": "Los controles ajustan el tono, la interferencia y su intensidad, el ritmo de muestreo y el corte del filtro, y comprueban su predicción.",
+        "interactionHint": "Prediga qué orden recupera mejor el tono y compruébelo. Busque ajustes en los que el orden no importe."
+      },
+      "currentDetailsPattern": "El tono es de {{tone}} hercios y la interferencia de {{interference}} hercios con intensidad {{strength}}. El ritmo de muestreo es de {{rate}} hercios y el corte del filtro de {{cutoff}} hercios. {{outputs}}",
+      "outputsHidden": "Las salidas están ocultas.",
+      "outputsPattern": "Tras el muestreo, la interferencia aparece en {{folded}} hercios. El error es {{filterFirst}} al filtrar primero y {{sampleFirst}} al muestrear primero.",
+      "controls": {
+        "toneHelp": "Ajustar la frecuencia que desea conservar.",
+        "interferenceHelp": "Ajustar la frecuencia que desea eliminar.",
+        "strengthHelp": "Ajustar la amplitud de la interferencia respecto al tono.",
+        "samplingRateHelp": "Ajustar cuántas muestras se toman por segundo.",
+        "cutoffHelp": "Ajustar la frecuencia a partir de la cual el filtro debilita una señal.",
+        "showOutputsHelp": "Mostrar u ocultar las dos salidas.",
+        "questionHelp": "Elegir su predicción.",
+        "checkHelp": "Revelar ambas salidas y compararlas con su predicción.",
+        "resetAllHelp": "Devolver esta pantalla a su estado inicial."
+      },
+      "responses": {
+        "resetAll": "Pantalla restablecida."
+      }
+    },
+    "moire": {
+      "screenSummary": {
+        "playArea": "Una zona de rayas verticales finas está cubierta por una rejilla de barras paralelas, con reglas en dos bordes.",
+        "controlArea": "Los controles ajustan el paso, la inclinación y el desplazamiento de la rejilla, la muestran u ocultan, marcan las bandas claras y comprueban su medida.",
+        "interactionHint": "Cambie el paso o la inclinación de la rejilla y observe las bandas anchas. Mida la distancia entre ellas."
+      },
+      "currentDetailsPattern": "Las rayas están separadas 1 milímetro. Las barras de la rejilla están separadas {{spacing}} milímetros e inclinadas {{angle}} grados. {{bands}}",
+      "gridHidden": "La rejilla está oculta: no hay bandas.",
+      "bandsPattern": "La separación de las bandas claras es de {{across}} en la regla horizontal y de {{down}} en la regla vertical.",
+      "bandLengthPattern": "{{value}} milímetros",
+      "beyondWindow": "más que la ventana",
+      "noBands": "Los dos patrones son idénticos y no aparece ninguna banda.",
+      "controls": {
+        "gridSpacingHelp": "Ajustar la distancia entre las barras de la rejilla.",
+        "gridAngleHelp": "Girar la rejilla respecto a las rayas.",
+        "gridShiftHelp": "Deslizar la rejilla una fracción de su propio paso.",
+        "showGridHelp": "Mostrar u ocultar la rejilla sobre las rayas.",
+        "showBandLinesHelp": "Trazar una línea por el centro de cada banda clara.",
+        "estimateHelp": "Introducir la distancia, perpendicular a las bandas, de una banda clara a la siguiente.",
+        "checkHelp": "Comparar su medida con la separación calculada.",
+        "resetAllHelp": "Devolver esta pantalla a su estado inicial."
+      },
+      "responses": {
+        "resetAll": "Pantalla restablecida."
       }
     }
   },
   "preferences": {
-    "title": "Simulación",
-    "exampleToggle": "Ejemplo de alternancia"
+    "title": "Simulación"
   }
 }

@@ -12,15 +12,19 @@
 
 import { StringProperty } from "scenerystack/axon";
 import { Tandem } from "scenerystack/tandem";
-// seed:soak-imports:start
-import SimColors from "../../src/SimColors.js";
-import { SimScreen } from "../../src/sim-screen/SimScreen.js";
-// seed:soak-imports:end
+import { FilterFirstScreen } from "../../src/filter-first/FilterFirstScreen.js";
+import { LookalikeWavesScreen } from "../../src/lookalike-waves/LookalikeWavesScreen.js";
+import { MoireScreen } from "../../src/moire/MoireScreen.js";
+import SamplingAndAliasingColors from "../../src/SamplingAndAliasingColors.js";
+import { WagonWheelScreen } from "../../src/wagon-wheel/WagonWheelScreen.js";
 import { describeHeadlessSoak } from "../helpers/headlessSoak.js";
 
 describeHeadlessSoak({
-  // seed:soak-screens:start
-  screens: () => [new SimScreen({ name: new StringProperty("Sim"), tandem: Tandem.OPT_OUT })],
-  tracked: () => ({ SimColors }),
-  // seed:soak-screens:end
+  screens: () => [
+    new WagonWheelScreen({ name: new StringProperty("Wagon Wheel"), tandem: Tandem.OPT_OUT }),
+    new LookalikeWavesScreen({ name: new StringProperty("Lookalike Waves"), tandem: Tandem.OPT_OUT }),
+    new FilterFirstScreen({ name: new StringProperty("Filter First"), tandem: Tandem.OPT_OUT }),
+    new MoireScreen({ name: new StringProperty("Moiré"), tandem: Tandem.OPT_OUT }),
+  ],
+  tracked: () => ({ SamplingAndAliasingColors }),
 });

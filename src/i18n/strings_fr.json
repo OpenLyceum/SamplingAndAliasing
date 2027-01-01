@@ -1,27 +1,218 @@
 {
-  "title": "Modèle de Simulation",
+  "title": "Échantillonnage et repliement",
   "screens": {
-    "sim": "Simulation"
+    "wagonWheel": "Roue de chariot",
+    "lookalikeWaves": "Ondes sosies",
+    "filterFirst": "Filtrer d’abord",
+    "moire": "Moiré"
+  },
+  "common": {
+    "check": "Vérifier",
+    "hertzPattern": "{{value}} Hz",
+    "timeAxis": "Temps (s)",
+    "frequencyAxis": "Fréquence (Hz)",
+    "samplingRate": "Échantillonnage"
+  },
+  "wagonWheel": {
+    "realWheel": "Roue réelle",
+    "video": "Vidéo",
+    "filmStrip": "Dernières images",
+    "now": "actuelle",
+    "spokes": "Rayons",
+    "wheelRate": "Roue",
+    "revolutionsPattern": "{{value}} tr/s",
+    "cameraRate": "Caméra",
+    "framesPattern": "{{value}} im/s",
+    "markSpoke": "Peindre un rayon",
+    "showTurn": "Rotation par image",
+    "trueTurnPattern": "Rotation réelle par image : {{angle}}°",
+    "smallestTurnPattern": "Plus petite rotation possible : {{angle}}°",
+    "spacingPattern": "Même aspect tous les {{angle}}°",
+    "question": "Dans la vidéo, la roue semble :",
+    "forward": "avancer",
+    "backward": "reculer",
+    "stopped": "rester immobile",
+    "either": "tourner dans un sens ou l’autre",
+    "correct": "Oui.",
+    "incorrect": "Pas tout à fait.",
+    "explainForwardPattern": "La plus petite rotation possible est de {{angle}}° vers l’avant : la vidéo montre {{rate}} tr/s vers l’avant.",
+    "explainBackwardPattern": "La plus petite rotation possible est de {{angle}}° vers l’arrière : la vidéo montre {{rate}} tr/s vers l’arrière.",
+    "explainStopped": "Toutes les images sont identiques : la roue semble immobile.",
+    "explainEither": "Chaque image avance d’un demi-intervalle : les deux sens conviennent aussi bien."
+  },
+  "lookalikeWaves": {
+    "firstSampling": "Premier échantillonnage",
+    "secondSampling": "Second échantillonnage",
+    "samplingTitlePattern": "{{title}} : {{rate}} échantillons par seconde",
+    "notSampled": "Choisissez un second taux, puis appuyez sur Rééchantillonner.",
+    "waveA": "Onde A",
+    "waveB": "Onde B",
+    "samplesOfA": "Échantillons de A",
+    "samplesOfB": "Échantillons de B",
+    "showWaveA": "Afficher l’onde A",
+    "showWaveB": "Afficher l’onde B",
+    "sampleAgain": "Rééchantillonner",
+    "matchPattern": "L’onde B passe par {{count}} échantillons sur {{total}}.",
+    "matchAllPattern": "L’onde B passe par les {{total}} échantillons. Ce sont des sosies !",
+    "sameFrequency": "A et B ont la même fréquence. Cherchez un autre B.",
+    "separatedPattern": "Séparées ! À {{rate}} Hz, les deux ondes donnent des échantillons différents.",
+    "stillAlikePattern": "Toujours sosies à {{rate}} Hz. Essayez un autre taux.",
+    "notLookalike": "Trouvez d’abord une onde B qui passe par tous les échantillons ci-dessus.",
+    "record": "Seconds échantillonnages essayés",
+    "noRecord": "Aucun",
+    "rowSeparatedPattern": "{{a}} Hz et {{b}} Hz, d’abord {{first}} Hz, puis {{second}} Hz : séparées",
+    "rowAlikePattern": "{{a}} Hz et {{b}} Hz, d’abord {{first}} Hz, puis {{second}} Hz : encore sosies"
+  },
+  "filterFirst": {
+    "input": "Entrée : son + parasite",
+    "filterThenSample": "Filtrer, puis échantillonner",
+    "sampleThenFilter": "Échantillonner, puis filtrer",
+    "hidden": "Faites une prédiction, puis appuyez sur Vérifier.",
+    "errorPattern": "Erreur efficace {{error}}",
+    "wantedTone": "Son voulu",
+    "tone": "Son",
+    "interference": "Parasite",
+    "signal": "Signal",
+    "lowPass": "Gain du filtre",
+    "halfRate": "Demi-taux",
+    "strength": "Force",
+    "cutoff": "Coupure",
+    "showOutputs": "Afficher les sorties",
+    "question": "Quel ordre restitue mieux le son ?",
+    "filterFirstChoice": "filtrer d’abord",
+    "sampleFirstChoice": "échantillonner d’abord",
+    "sameChoice": "à peu près pareil",
+    "correct": "Oui.",
+    "incorrect": "Pas tout à fait.",
+    "explainFilterFirstPattern": "L’échantillonnage a déplacé le parasite de {{from}} Hz à {{to}} Hz, où le filtre en laisse passer davantage.",
+    "explainSampleFirstPattern": "Ici, les erreurs se compensent mieux si l’on échantillonne d’abord. Le parasite est tout de même passé de {{from}} Hz à {{to}} Hz.",
+    "explainNoAlias": "Le taux dépasse le double de chaque fréquence : rien n’est déguisé et l’ordre n’importe pas.",
+    "explainSamePattern": "Le parasite apparaît à {{to}} Hz après échantillonnage, mais les deux erreurs sont presque égales."
+  },
+  "moire": {
+    "gridSpacing": "Pas de la grille",
+    "millimetersPattern": "{{value}} mm",
+    "gridAngle": "Inclinaison",
+    "degreesPattern": "{{value}}°",
+    "gridShift": "Décalage",
+    "shiftPattern": "{{value}} pas",
+    "showGrid": "Afficher la grille",
+    "showBandLines": "Marquer les bandes",
+    "estimateHeading": "Mesurez les bandes claires",
+    "estimate": "Écart des bandes",
+    "rulerLabel": "Règles en millimètres",
+    "stripesPattern": "Rayures : {{value}} lignes/cm",
+    "gridPattern": "Grille : {{value}} lignes/cm",
+    "closePattern": "Oui, un écart de {{value}} mm, soit {{difference}} bandes/cm : la différence entre les deux motifs.",
+    "tooSmall": "Les bandes sont plus écartées que cela.",
+    "tooLarge": "Les bandes sont plus rapprochées que cela.",
+    "noBands": "Les motifs sont identiques : il n’y a pas de bandes à mesurer.",
+    "tooCoarse": "Les bandes sont trop écartées pour être mesurées dans cette fenêtre."
   },
   "a11y": {
-    "sim": {
+    "wagonWheel": {
       "screenSummary": {
-        "playArea": "La zone de jeu affiche le contenu principal de la simulation.",
-        "controlArea": "La zone de contrôle comporte un bouton Tout réinitialiser qui ramène la simulation à son état initial.",
-        "interactionHint": "Explorez la simulation en interagissant avec ses commandes."
+        "playArea": "Une roue réelle tourne à côté de sa vidéo. Une bande montre les six dernières images.",
+        "controlArea": "Les commandes règlent le nombre de rayons, la vitesse de la roue et celle de la caméra, peignent un rayon, montrent la rotation par image et vérifient votre réponse.",
+        "interactionHint": "Lancez le mouvement, ou avancez image par image, et comparez les deux roues."
       },
-      "currentDetails": "La simulation est dans son état initial.",
+      "currentDetailsPattern": "La roue a {{spokes}} rayons et fait {{wheel}} tours par seconde. La caméra prend {{camera}} images par seconde. Dans la vidéo, la roue semble {{motion}}.",
       "controls": {
-        "exampleControl": "Contrôle d'exemple",
-        "resetAllHelp": "Ramène la simulation à son état initial."
+        "spokesHelp": "Régler le nombre de rayons régulièrement espacés.",
+        "wheelRateHelp": "Régler la vitesse de la roue réelle.",
+        "cameraRateHelp": "Régler le nombre d’images par seconde.",
+        "markSpokeHelp": "Rendre un rayon différent des autres.",
+        "showTurnHelp": "Tracer la rotation réelle et la plus petite rotation possible depuis l’image précédente.",
+        "questionHelp": "Choisir comment la roue de la vidéo semble bouger.",
+        "checkHelp": "Comparer votre réponse à la vidéo.",
+        "previousFrame": "Image précédente",
+        "nextFrame": "Image suivante",
+        "resetAllHelp": "Ramener cet écran à son état initial."
       },
       "responses": {
-        "resetAll": "La simulation a été réinitialisée à son état initial."
+        "framePattern": "Image {{frame}}. Les rayons semblent à {{angle}} degrés de l’image d’avant, {{motion}}.",
+        "motionForward": "vers l’avant",
+        "motionBackward": "vers l’arrière",
+        "motionStopped": "sans changement",
+        "motionEither": "vers l’avant ou l’arrière",
+        "resetAll": "Écran réinitialisé."
+      }
+    },
+    "lookalikeWaves": {
+      "screenSummary": {
+        "playArea": "Deux graphiques montrent les ondes A et B pendant une seconde. Des points marquent les échantillons au premier taux et, une fois pris, au second.",
+        "controlArea": "Les commandes règlent les deux fréquences et les deux taux, lancent le second échantillonnage et affichent ou masquent chaque onde.",
+        "interactionHint": "Modifiez l’onde B jusqu’à ce qu’elle passe par tous les échantillons de A, puis trouvez un second taux qui les distingue."
+      },
+      "currentDetailsPattern": "L’onde A est à {{a}} hertz et l’onde B à {{b}} hertz. Le premier taux est de {{rate}} échantillons par seconde. {{match}} {{second}}",
+      "controls": {
+        "waveAHelp": "Régler la fréquence de l’onde échantillonnée.",
+        "waveBHelp": "Régler la fréquence de l’onde à comparer.",
+        "firstRate": "Premier taux d’échantillonnage",
+        "firstRateHelp": "Régler le nombre d’échantillons par seconde du premier échantillonnage.",
+        "secondRate": "Second taux d’échantillonnage",
+        "secondRateHelp": "Choisir un taux qui donne des échantillons différents pour les deux ondes.",
+        "sampleAgainHelp": "Échantillonner les deux ondes au second taux et comparer.",
+        "showWaveAHelp": "Afficher ou masquer la courbe de l’onde A.",
+        "showWaveBHelp": "Afficher ou masquer la courbe de l’onde B.",
+        "resetAllHelp": "Ramener cet écran à son état initial."
+      },
+      "responses": {
+        "resetAll": "Écran réinitialisé."
+      }
+    },
+    "filterFirst": {
+      "screenSummary": {
+        "playArea": "Trois rangées montrent un signal pendant une seconde et ses fréquences : l’entrée, la sortie filtrée puis échantillonnée, et la sortie échantillonnée puis filtrée.",
+        "controlArea": "Les commandes règlent le son, le parasite et sa force, le taux d’échantillonnage et la coupure du filtre, et vérifient votre prédiction.",
+        "interactionHint": "Prédisez quel ordre restitue mieux le son, puis vérifiez. Cherchez des réglages où l’ordre n’importe pas."
+      },
+      "currentDetailsPattern": "Le son est à {{tone}} hertz et le parasite à {{interference}} hertz avec une force de {{strength}}. Le taux d’échantillonnage est de {{rate}} hertz et la coupure du filtre de {{cutoff}} hertz. {{outputs}}",
+      "outputsHidden": "Les sorties sont masquées.",
+      "outputsPattern": "Après échantillonnage, le parasite apparaît à {{folded}} hertz. L’erreur est de {{filterFirst}} en filtrant d’abord et de {{sampleFirst}} en échantillonnant d’abord.",
+      "controls": {
+        "toneHelp": "Régler la fréquence à conserver.",
+        "interferenceHelp": "Régler la fréquence à éliminer.",
+        "strengthHelp": "Régler l’amplitude du parasite par rapport au son.",
+        "samplingRateHelp": "Régler le nombre d’échantillons par seconde.",
+        "cutoffHelp": "Régler la fréquence au-delà de laquelle le filtre affaiblit un signal.",
+        "showOutputsHelp": "Afficher ou masquer les deux sorties.",
+        "questionHelp": "Choisir votre prédiction.",
+        "checkHelp": "Révéler les deux sorties et les comparer à votre prédiction.",
+        "resetAllHelp": "Ramener cet écran à son état initial."
+      },
+      "responses": {
+        "resetAll": "Écran réinitialisé."
+      }
+    },
+    "moire": {
+      "screenSummary": {
+        "playArea": "Une zone de fines rayures verticales est couverte par une grille de barres parallèles, avec des règles sur deux bords.",
+        "controlArea": "Les commandes règlent le pas, l’inclinaison et le décalage de la grille, affichent la grille, marquent les bandes claires et vérifient votre mesure.",
+        "interactionHint": "Modifiez le pas ou l’inclinaison de la grille et observez les larges bandes. Mesurez leur écart."
+      },
+      "currentDetailsPattern": "Les rayures sont espacées de 1 millimètre. Les barres de la grille sont espacées de {{spacing}} millimètres et inclinées de {{angle}} degrés. {{bands}}",
+      "gridHidden": "La grille est masquée : il n’y a pas de bandes.",
+      "bandsPattern": "Les bandes claires sont espacées de {{across}} sur la règle horizontale et de {{down}} sur la règle verticale.",
+      "bandLengthPattern": "{{value}} millimètres",
+      "beyondWindow": "plus que la largeur de la fenêtre",
+      "noBands": "Les deux motifs sont identiques et aucune bande n’apparaît.",
+      "controls": {
+        "gridSpacingHelp": "Régler la distance entre les barres de la grille.",
+        "gridAngleHelp": "Tourner la grille par rapport aux rayures.",
+        "gridShiftHelp": "Faire glisser la grille d’une fraction de son pas.",
+        "showGridHelp": "Afficher ou masquer la grille sur les rayures.",
+        "showBandLinesHelp": "Tracer une ligne au milieu de chaque bande claire.",
+        "estimateHelp": "Entrer la distance, perpendiculairement aux bandes, d’une bande claire à la suivante.",
+        "checkHelp": "Comparer votre mesure à l’écart calculé.",
+        "resetAllHelp": "Ramener cet écran à son état initial."
+      },
+      "responses": {
+        "resetAll": "Écran réinitialisé."
       }
     }
   },
   "preferences": {
-    "title": "Simulation",
-    "exampleToggle": "Exemple de bascule"
+    "title": "Simulation"
   }
 }

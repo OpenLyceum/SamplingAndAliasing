@@ -1,6 +1,6 @@
-# Credits — SceneryStackTemplate
+# Credits — Sampling and Aliasing
 
-Reusable SceneryStack simulation template (one or N screens) with Vite, TypeScript, Biome, PWA support, and i18n scaffolding.
+An original OpenLyceum simulation of sampling and aliasing in filmed wheels, waves, filtered signals, and moiré patterns.
 
 ## License
 

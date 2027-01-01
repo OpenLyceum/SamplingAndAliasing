@@ -21,24 +21,41 @@ import "./brand.js";
 
 import { onReadyToLaunch, PreferencesModel, Sim } from "scenerystack/sim";
 import { Tandem } from "scenerystack/tandem";
+import { FilterFirstScreen } from "./filter-first/FilterFirstScreen.js";
 import { StringManager } from "./i18n/StringManager.js";
-import { SimPreferencesModel } from "./preferences/SimPreferencesModel.js";
-import { SimPreferencesNode } from "./preferences/SimPreferencesNode.js";
-import SimColors from "./SimColors.js";
-import { SimScreen } from "./sim-screen/SimScreen.js";
+import { LookalikeWavesScreen } from "./lookalike-waves/LookalikeWavesScreen.js";
+import { MoireScreen } from "./moire/MoireScreen.js";
+import { SamplingAndAliasingPreferencesModel } from "./preferences/SamplingAndAliasingPreferencesModel.js";
+import { SamplingAndAliasingPreferencesNode } from "./preferences/SamplingAndAliasingPreferencesNode.js";
+import SamplingAndAliasingColors from "./SamplingAndAliasingColors.js";
+import { WagonWheelScreen } from "./wagon-wheel/WagonWheelScreen.js";
 
 onReadyToLaunch(() => {
   const stringManager = StringManager.getInstance();
 
-  // Simulation-specific preferences; initial values come from simQueryParameters.
-  const simPreferences = new SimPreferencesModel(Tandem.ROOT.createTandem("preferences"));
+  // Simulation-specific preferences; initial values come from samplingAndAliasingQueryParameters.
+  const simPreferences = new SamplingAndAliasingPreferencesModel(Tandem.ROOT.createTandem("preferences"));
 
   const screens = [
-    new SimScreen({
-      // The screen name Property updates automatically when the locale changes
-      name: stringManager.getScreenNames().simStringProperty,
-      tandem: Tandem.ROOT.createTandem("simScreen"),
-      backgroundColorProperty: SimColors.backgroundColorProperty,
+    new WagonWheelScreen({
+      name: stringManager.getScreenNames().wagonWheelStringProperty,
+      tandem: Tandem.ROOT.createTandem("wagonWheelScreen"),
+      backgroundColorProperty: SamplingAndAliasingColors.backgroundColorProperty,
+    }),
+    new LookalikeWavesScreen({
+      name: stringManager.getScreenNames().lookalikeWavesStringProperty,
+      tandem: Tandem.ROOT.createTandem("lookalikeWavesScreen"),
+      backgroundColorProperty: SamplingAndAliasingColors.backgroundColorProperty,
+    }),
+    new FilterFirstScreen({
+      name: stringManager.getScreenNames().filterFirstStringProperty,
+      tandem: Tandem.ROOT.createTandem("filterFirstScreen"),
+      backgroundColorProperty: SamplingAndAliasingColors.backgroundColorProperty,
+    }),
+    new MoireScreen({
+      name: stringManager.getScreenNames().moireStringProperty,
+      tandem: Tandem.ROOT.createTandem("moireScreen"),
+      backgroundColorProperty: SamplingAndAliasingColors.backgroundColorProperty,
     }),
   ];
 
@@ -54,7 +71,7 @@ onReadyToLaunch(() => {
       simulationOptions: {
         customPreferences: [
           {
-            createContent: (tandem: Tandem) => new SimPreferencesNode(simPreferences, tandem),
+            createContent: (tandem: Tandem) => new SamplingAndAliasingPreferencesNode(simPreferences, tandem),
           },
         ],
       },

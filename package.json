@@ -1,20 +1,24 @@
 {
-  "name": "scenerystack-template",
+  "name": "sampling-and-aliasing",
   "version": "0.0.0",
   "private": true,
-  "description": "GitHub template for OpenLyceum SceneryStack sims (rename + scaffold-screens for one or N screens).",
+  "description": "Sample wheels, waves, and stripe patterns to see how measuring too slowly disguises one frequency as another, and how to tell them apart.",
   "keywords": [
-    "template",
     "simulation",
     "SceneryStack",
     "interactive",
     "physics",
     "education",
-    "pwa"
+    "pwa",
+    "sampling",
+    "aliasing",
+    "moire",
+    "signal processing"
   ],
+  "homepage": "https://openlyceum.github.io/SamplingAndAliasing",
   "repository": {
     "type": "git",
-    "url": "https://github.com/OpenLyceum/SceneryStackTemplate.git"
+    "url": "https://github.com/OpenLyceum/SamplingAndAliasing.git"
   },
   "license": "AGPL-3.0-or-later",
   "type": "module",
@@ -34,8 +38,6 @@
     "prepare": "test \"$(git rev-parse --show-toplevel 2>/dev/null)\" = \"$PWD\" && git config core.hooksPath .githooks || true",
     "preview": "vite preview",
     "release": "npm run check && npm run lint && npm run check:architecture && npm run build && npm test && npm version patch && git push && git push --tags",
-    "rename": "node scripts/rename-sim.ts",
-    "scaffold-screens": "node scripts/scaffold-screens.ts",
     "start": "vite",
     "test": "vitest run",
     "test:architecture": "node --test tests/*.node-test.ts",
@@ -83,5 +85,8 @@
   },
   "allowScripts": {
     "@swc/core": false
+  },
+  "openlyceum": {
+    "template": "792c232f3eda4301cc64fa6c9e8e101cc231d09a"
   }
 }
